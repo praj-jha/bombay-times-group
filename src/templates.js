@@ -2,12 +2,14 @@
 import { esc, fmtDate, fmtTime, fmtDateTime, fmtWeekdayDate, isoIST, truncate } from './utils.js';
 
 export function createTemplates(ctx) {
-  const { config, SITE, categories, catMap, authorMap, assets, buildTime } = ctx;
+  const { config, SITE, categories, catMap, authorMap, assets, buildTime, liveCats, linkedTags } = ctx;
   const abs = (p = '/') => (p.startsWith('http') ? p : SITE + p);
   const json = (obj) => JSON.stringify(obj).replace(/</g, '\\u003c');
   const ORG_ID = `${SITE}/#organization`;
   const SITE_ID = `${SITE}/#website`;
-  const navCats = categories.filter((c) => c.nav);
+  // Only link sections and topics that have an indexable page, so crawlers aren't sent to empty/noindex pages.
+  const navCats = categories.filter((c) => c.nav && liveCats.has(c.slug));
+  const navCities = [['navi-mumbai', 'Navi Mumbai'], ['thane', 'Thane']].filter(([slug]) => linkedTags.has(slug));
   const HERO_SIZES = '(max-width: 1100px) 100vw, 620px';
 
   // ---------- Images ----------
@@ -135,8 +137,7 @@ export function createTemplates(ctx) {
     <a href="/"${activeSlug === 'home' ? ' class="active" aria-current="page"' : ''}>Home</a>
     <a href="/latest/" class="nav-live${activeSlug === 'latest' ? ' active" aria-current="page' : ''}">Latest</a>
     ${navCats.map((c) => `<a href="/${c.slug}/"${activeSlug === c.slug ? ' class="active" aria-current="page"' : ''}>${esc(c.name)}</a>`).join('\n    ')}
-    <a href="/tag/navi-mumbai/">Navi Mumbai</a>
-    <a href="/tag/thane/">Thane</a>
+    ${navCities.map(([slug, name]) => `<a href="/tag/${slug}/">${name}</a>`).join('\n    ')}
   </div>
 </nav>
 ${tickerHtml}`;
@@ -258,7 +259,7 @@ ${tickerHtml}`;
       author: a.authors.map(personSchema),
       publisher: { '@id': ORG_ID },
       articleSection: catMap[a.category].name,
-      keywords: a.tags.join(', '),
+      keywords: a.tags.map((t) => t.name).join(', '),
       inLanguage: config.language,
       isAccessibleForFree: true,
       wordCount: a.words,
@@ -375,7 +376,7 @@ ${footer()}
 ${a.html}
   </div>
   ${a.sources.length ? `<aside class="sources"><h2>Sources &amp; references</h2><ul>${a.sources.map((s) => `<li>${s.url ? `<a href="${esc(s.url)}" target="_blank" rel="noopener nofollow">${esc(s.name)}</a>` : esc(s.name)}${s.note ? ` — ${esc(s.note)}` : ''}</li>`).join('')}</ul></aside>` : ''}
-  ${a.tags.length ? `<div class="tags"><span>Topics:</span>${a.tags.map((t) => `<a href="/tag/${t.slug}/" rel="tag">${esc(t.name)}</a>`).join('')}</div>` : ''}
+  ${a.tags.length ? `<div class="tags"><span>Topics:</span>${a.tags.map((t) => (linkedTags.has(t.slug) ? `<a href="/tag/${t.slug}/" rel="tag">${esc(t.name)}</a>` : `<span class="tag">${esc(t.name)}</span>`)).join('')}</div>` : ''}
   ${a.authors.map((au) => `<div class="author-box"><div class="ab-mark" aria-hidden="true"><img src="${esc(au.image || '/brand/logo-mark.svg')}" alt="" width="56" height="56" loading="lazy"></div><div><a class="ab-name" href="/author/${au.slug}/">${esc(au.name)}</a><p>${esc(au.bio)}</p></div></div>`).join('')}
   <p class="corrections-note">Spotted an error? <a href="/corrections-policy/">Read our corrections policy</a> or write to <a href="mailto:${esc(config.email)}">${esc(config.email)}</a>.</p>
 </article>

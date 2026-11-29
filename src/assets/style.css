@@ -226,7 +226,8 @@ button { font-family: inherit; cursor: pointer; }
 .sources a:hover { color: var(--red); }
 .tags { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-top: 26px; font-size: .78rem; }
 .tags span { font-weight: 700; color: var(--ink-3); text-transform: uppercase; letter-spacing: .16em; font-size: .64rem; margin-right: 4px; }
-.tags a { border: 1px solid var(--rule); padding: 6px 11px; font-weight: 600; }
+.tags a, .tags .tag { border: 1px solid var(--rule); padding: 6px 11px; font-weight: 600; }
+.tags .tag { color: inherit; text-transform: none; letter-spacing: 0; font-size: inherit; margin-right: 0; }
 .tags a:hover { border-color: var(--ink); }
 .author-box { display: grid; grid-template-columns: 56px 1fr; gap: 16px; margin-top: 30px; padding-top: 20px; border-top: 1px solid var(--rule-strong); }
 .ab-mark { width: 56px; height: 56px; overflow: hidden; }

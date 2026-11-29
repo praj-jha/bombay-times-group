@@ -152,7 +152,10 @@ export async function build({ quiet = false } = {}) {
   }
 
   // ---- Templates ----
-  const T = createTemplates({ config, SITE, categories, catMap, authorMap, assets, buildTime });
+  const TAG_MIN = 3; // topic pages with fewer stories are thin: noindex, and not linked from articles or nav
+  const linkedTags = new Set([...tagMap.values()].filter((t) => t.items.length >= TAG_MIN).map((t) => t.slug));
+  const liveCats = new Set(articles.map((a) => a.category));
+  const T = createTemplates({ config, SITE, categories, catMap, authorMap, assets, buildTime, liveCats, linkedTags });
   const pages = []; // for sitemap: {path, lastmod}
   async function writePage(urlPath, html, sitemap = true, lastmod = buildTime) {
     const dir = path.join(DIST, urlPath);
@@ -259,7 +262,7 @@ ${heroHtml}
   }
   await listing({ base: '/latest/', items: articles, heading: 'Latest News', title: 'Latest News Today: Live Mumbai & India Headlines', description: `All the latest stories from ${config.name}, newest first — Mumbai, India, business, sports, entertainment and world news.`, intro: 'Every story we publish, newest first.', crumbs: [['Home', '/'], ['Latest News', '/latest/']], active: 'latest' });
   for (const t of tagMap.values()) {
-    await listing({ base: `/tag/${t.slug}/`, items: t.items, heading: t.name, title: `${t.name} News: Latest Updates on ${t.name}`, description: `Latest news, updates and analysis on ${t.name} from ${config.name}.`, intro: `All ${config.name} coverage of ${t.name}.`, crumbs: [['Home', '/'], ['Topics', '/latest/'], [t.name, `/tag/${t.slug}/`]], indexable: t.items.length >= 3 });
+    await listing({ base: `/tag/${t.slug}/`, items: t.items, heading: t.name, title: `${t.name} News: Latest Updates on ${t.name}`, description: `Latest news, updates and analysis on ${t.name} from ${config.name}.`, intro: `All ${config.name} coverage of ${t.name}.`, crumbs: [['Home', '/'], ['Topics', '/latest/'], [t.name, `/tag/${t.slug}/`]], indexable: t.items.length >= TAG_MIN });
   }
   // City nav links must never 404, even before any story is tagged.
   for (const [slug, name] of [['navi-mumbai', 'Navi Mumbai'], ['thane', 'Thane']]) {
