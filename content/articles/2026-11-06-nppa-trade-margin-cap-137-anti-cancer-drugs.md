@@ -14,7 +14,6 @@ imageCredit: "Mattes / Wikimedia Commons"
 imageLicense: "Public domain"
 imageSource: "https://commons.wikimedia.org/wiki/File:Hospital_Pharmacy.JPG"
 tags: [NPPA, Cancer Drugs, Drug Prices, Healthcare, DPCO]
-priority: 5
 sources:
   - name: "All India Radio News — Govt caps trade margins on 137 anti-cancer drugs at 30%"
     url: "https://newsonair.gov.in/govt-caps-trade-margins-on-137-anti-cancer-drugs-at-30-prices-to-reduce-by-70-from-nov-9/"

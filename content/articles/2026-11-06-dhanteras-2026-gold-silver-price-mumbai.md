@@ -14,7 +14,6 @@ imageCredit: "A S M Jobaer / Wikimedia Commons"
 imageLicense: "CC BY-SA 4.0"
 imageSource: "https://commons.wikimedia.org/wiki/File:Gold_bangles_with_intricate_patterns_in_a_jewelry_display_Bangladesh_01.jpg"
 tags: [Gold Price, Dhanteras, Diwali 2026, Silver Price, Zaveri Bazaar]
-priority: 6
 sources:
   - name: "All India Bullion — Gold rate on Dhanteras 2026"
     url: "https://allindiabullion.com/gold-rate/dhanteras"

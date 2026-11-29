@@ -14,7 +14,6 @@ imageCredit: "Martin Falbisoner / Wikimedia Commons"
 imageLicense: "CC BY-SA 3.0"
 imageSource: "https://commons.wikimedia.org/wiki/File:US_Capitol_west_side.JPG"
 tags: [US Midterms 2026, Donald Trump, US Congress, Democrats, Republicans]
-priority: 7
 sources:
   - name: "CBS News — Midterm election live updates as Democrats add to their gains in Congress"
     url: "https://www.cbsnews.com/live-updates/midterm-election-results-2026-democrats-house-senate-trump/"

@@ -14,8 +14,6 @@ imageCredit: "Nicholas (Nichalp) / Wikimedia Commons"
 imageLicense: "CC BY-SA 3.0"
 imageSource: "https://commons.wikimedia.org/wiki/File:Office_of_the_Commissioner_of_Police_in_Mumbai.jpg"
 tags: [Cyber Fraud, Digital Arrest, Mumbai Police, Chembur, Senior Citizens]
-breaking: true
-priority: 7
 sources:
   - name: "Free Press Journal — Retired Tata employee duped of ₹1.90 crore in cyber fraud"
     url: "https://www.freepressjournal.in/business/retired-tata-employee-duped-of-190-crore-in-cyber-fraud-after-scammers-threaten-terror-funding-case"

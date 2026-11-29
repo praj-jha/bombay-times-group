@@ -14,7 +14,6 @@ imageCredit: "PriyankaBerry18 / Wikimedia Commons"
 imageLicense: "CC BY-SA 4.0"
 imageSource: "https://commons.wikimedia.org/wiki/File:Blood_donation_camp_at_Kelvin.jpg"
 tags: [Maharashtra FDA, Blood Banks, Cooper Hospital, Mumbai Hospitals, Public Health]
-breaking: true
 sources:
   - name: "Free Press Journal — Maharashtra suspends licences of 40 blood banks"
     url: "https://www.freepressjournal.in/mumbai/maharashtra-suspends-licences-of-40-blood-banks-mumbais-cooper-hospital-blood-centre-among-those-facing-action"

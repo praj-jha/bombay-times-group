@@ -14,7 +14,6 @@ imageCredit: "Pinakpani / Wikimedia Commons"
 imageLicense: "CC BY-SA 4.0"
 imageSource: "https://commons.wikimedia.org/wiki/File:Jharkhand_Bengal_border_near_Maluti_village.jpg"
 tags: [Jharkhand, Road Accident, Khunti, Road Safety]
-breaking: true
 sources:
   - name: "The Statesman — Truck runs over people gathered to help scooter rider, seven dead"
     url: "https://www.thestatesman.com/india/jharkhand-truck-runs-over-people-gathered-to-help-scooter-rider-seven-dead-1503659421.html"

@@ -14,9 +14,6 @@ imageCredit: "meenakshi madhavan / Wikimedia Commons"
 imageLicense: "CC BY 2.0"
 imageSource: "https://commons.wikimedia.org/wiki/File:Worli_from_Bandra.jpg"
 tags: [Mumbai Air Pollution, BMC, AQI, Construction, Bombay High Court]
-featured: true
-breaking: true
-priority: 10
 sources:
   - name: "Free Press Journal — BMC issues 428 show-cause, 44 stop-work notices to construction sites in October"
     url: "https://www.freepressjournal.in/mumbai/mumbai-air-pollution-bmc-issues-428-show-cause-44-stop-work-notices-to-construction-sites-in-october"

@@ -14,7 +14,6 @@ imageCredit: "Piyush P Pujari / Wikimedia Commons"
 imageLicense: "CC BY-SA 4.0"
 imageSource: "https://commons.wikimedia.org/wiki/File:LIC_Central_Office.jpg"
 tags: [LIC, Q2 Results, Insurance, Stock Market, Earnings]
-priority: 8
 sources:
   - name: "The Hans India — Higher premiums power LIC's September quarter profit"
     url: "https://www.thehansindia.com/business/market-compass/higher-premiums-power-lics-september-quarter-profit-1139702"

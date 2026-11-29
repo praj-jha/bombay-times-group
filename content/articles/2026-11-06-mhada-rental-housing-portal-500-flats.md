@@ -14,7 +14,6 @@ imageCredit: "Mustang Joe / Wikimedia Commons"
 imageLicense: "CC0"
 imageSource: "https://commons.wikimedia.org/wiki/File:Panoramic_view_of_Mumbai_(54345507779).jpg"
 tags: [MHADA, Mumbai Housing, Rental Housing, MMR, Real Estate]
-priority: 6
 sources:
   - name: "Free Press Journal — MHADA rental housing portal to launch by November-end"
     url: "https://www.freepressjournal.in/mumbai/mhada-rental-housing-portal-to-launch-by-november-end-over-500-unsold-flats-to-be-listed-initially"

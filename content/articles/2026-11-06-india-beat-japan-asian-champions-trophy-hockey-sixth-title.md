@@ -14,8 +14,6 @@ imageCredit: "Paul Stephenson / Wikimedia Commons"
 imageLicense: "CC BY 2.0"
 imageSource: "https://commons.wikimedia.org/wiki/File:London_Olympics_Hockey_GB_vs_Japan.jpg"
 tags: [Indian Hockey, Asian Champions Trophy, Harmanpreet Singh, Japan, Mohali]
-breaking: true
-priority: 9
 sources:
   - name: "The Tribune (ANI) — India beat Japan 4-1 to lift record-extending 6th Asian Champions Trophy title"
     url: "https://www.tribuneindia.com/news/sports/india-beat-japan-4-1-to-lift-record-extending-6th-asian-champions-trophy-title"
