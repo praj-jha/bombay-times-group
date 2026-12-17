@@ -103,6 +103,7 @@ button { font-family: inherit; cursor: pointer; }
 .card .thumb { margin-bottom: 14px; overflow: hidden; background: var(--paper-2); aspect-ratio: 16 / 9; }
 .card .thumb img { width: 100%; height: 100%; object-fit: cover; transition: transform .6s ease, opacity .3s; }
 .card:hover .thumb img { transform: scale(1.025); }
+.card .thumb img.img-full { object-fit: contain; }
 .kicker { font-size: .66rem; font-weight: 700; letter-spacing: .16em; color: var(--red); margin-bottom: 8px; }
 .kicker a:hover { text-decoration: underline; text-underline-offset: 3px; }
 .card h3 { font-family: var(--serif); font-weight: 600; font-size: 1.26rem; line-height: 1.22; margin-bottom: 8px; letter-spacing: -.008em; }
@@ -196,6 +197,7 @@ button { font-family: inherit; cursor: pointer; }
 .share a:hover, .share button:hover { border-color: var(--ink); }
 .article-figure { margin: 6px 0 30px; }
 .article-figure img { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; background: var(--paper-2); }
+.article-figure img.img-full { aspect-ratio: auto; height: auto; object-fit: contain; }
 .article-figure figcaption { font-size: .8rem; color: var(--ink-3); padding: 10px 0; border-bottom: 1px solid var(--rule); line-height: 1.5; }
 .article-figure .credit { display: inline-block; opacity: .85; font-size: .74rem; letter-spacing: .02em; }
 .article-figure .credit a { text-decoration: underline; text-decoration-color: var(--rule); }
@@ -272,6 +274,7 @@ button { font-family: inherit; cursor: pointer; }
 .search-results { padding-bottom: 56px; max-width: 760px; }
 .search-results .sr-item { display: grid; grid-template-columns: 1fr 150px; gap: 18px; padding: 18px 0; border-bottom: 1px solid var(--rule); }
 .search-results .sr-item img { aspect-ratio: 16 / 9; object-fit: cover; width: 150px; }
+.search-results .sr-item img[src*="-full-"] { object-fit: contain; background: var(--paper-2); }
 .search-results h2 { font-family: var(--serif); font-weight: 600; font-size: 1.25rem; line-height: 1.25; margin: 2px 0 6px; }
 .search-results h2 a:hover { color: var(--red); }
 .search-results p { font-family: var(--serif); font-size: 1rem; color: var(--ink-2); }

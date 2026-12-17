@@ -18,7 +18,9 @@ export function createTemplates(ctx) {
     if (!im) return '';
     const srcset = im.widths.map((w) => `${im.webp(w)} ${w}w`).join(', ');
     const mid = im.widths.includes(800) ? 800 : im.widths[im.widths.length - 1];
-    return `<img${cls ? ` class="${cls}"` : ''} src="${im.webp(mid)}" srcset="${srcset}" sizes="${sizes}" width="1200" height="675" alt="${esc(a.imageAlt || a.title)}"${eager ? ' fetchpriority="high" decoding="async"' : ' loading="lazy" decoding="async"'}>`;
+    const classes = [cls, im.full && 'img-full'].filter(Boolean).join(' ');
+    const [w, h] = im.full ? [im.width, im.height] : [1200, 675];
+    return `<img${classes ? ` class="${classes}"` : ''} src="${im.webp(mid)}" srcset="${srcset}" sizes="${sizes}" width="${w}" height="${h}" alt="${esc(a.imageAlt || a.title)}"${eager ? ' fetchpriority="high" decoding="async"' : ' loading="lazy" decoding="async"'}>`;
   }
 
   function authorLinks(a) {
@@ -270,7 +272,7 @@ ${tickerHtml}`;
   }
 
   // ---------- Layout ----------
-  function layout({ title, description, path, content, ogImage, ogImageAlt, ogType = 'website', jsonld = [], robots = 'index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1', active = '', ticker = [], extraHead = '', preload = '', fullTitle = false }) {
+  function layout({ title, description, path, content, ogImage, ogImageSize, ogImageAlt, ogType = 'website', jsonld = [], robots = 'index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1', active = '', ticker = [], extraHead = '', preload = '', fullTitle = false }) {
     // Google shows ~60 characters; fall back to the short brand so the headline isn't cut off.
     const pageTitle = fullTitle ? title : (title.length + config.name.length + 3 <= 70 ? `${title} | ${config.name}` : `${title} | ${config.shortName}`);
     const canonical = abs(path);
@@ -300,8 +302,8 @@ ${tickerHtml}`;
 <meta property="og:description" content="${esc(description)}">
 <meta property="og:url" content="${canonical}">
 <meta property="og:image" content="${img}">
-<meta property="og:image:width" content="1200">
-<meta property="og:image:height" content="${ogImage && ogImage.includes('1200x675') ? 675 : 630}">
+<meta property="og:image:width" content="${ogImageSize ? ogImageSize[0] : 1200}">
+<meta property="og:image:height" content="${ogImageSize ? ogImageSize[1] : ogImage && ogImage.includes('1200x675') ? 675 : 630}">
 <meta property="og:image:alt" content="${esc(ogImageAlt || config.name)}">
 <meta name="twitter:card" content="summary_large_image">
 ${config.twitterHandle ? `<meta name="twitter:site" content="${esc(config.twitterHandle)}">\n` : ''}<meta name="twitter:title" content="${esc(title)}">

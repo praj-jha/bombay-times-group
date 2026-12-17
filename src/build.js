@@ -101,7 +101,7 @@ export async function build({ quiet = false } = {}) {
       category: fm.category, url: `/${fm.category}/${slug}/`,
       date, updated: fm.updated ? new Date(fm.updated) : null,
       authors: arAuthors, tags, html, words, minutes: readMinutes(words),
-      image: fm.image, imageAlt: fm.imageAlt, imageCaption: fm.imageCaption,
+      image: fm.image, imageFull: fm.imageFit === 'full', imageAlt: fm.imageAlt, imageCaption: fm.imageCaption,
       imageCredit: fm.imageCredit, imageLicense: fm.imageLicense, imageSource: fm.imageSource,
       location: fm.location, featured: !!fm.featured, breaking: !!fm.breaking, priority: Number(fm.priority || 0),
       sources,
@@ -120,13 +120,32 @@ export async function build({ quiet = false } = {}) {
   }
 
   // ---- Images: 16:9 responsive WebP + 16:9 / 4:3 / 1:1 JPEGs for Google & social ----
-  async function processImage(file) {
+  // imageFit: full keeps the whole photo at its own aspect ratio (no cropping) on the page and in social previews.
+  async function processFullImage(src, base, fresh, out) {
+    const meta = await sharp(src).rotate().metadata();
+    const rotated = (meta.orientation || 1) >= 5; // EXIF 5-8 swap width and height
+    const [W, H] = rotated ? [meta.height, meta.width] : [meta.width, meta.height];
+    const jobs = [];
+    for (const w of IMAGE_WIDTHS) {
+      const name = `${base}-full-${w}.webp`;
+      if (!fresh(name)) jobs.push(sharp(src).rotate().resize({ width: w, withoutEnlargement: true }).webp({ quality: 78 }).toFile(out(name)));
+    }
+    const ogW = Math.min(1200, W), ogH = Math.round((ogW * H) / W);
+    const og = `${base}-full-${ogW}x${ogH}.jpg`;
+    if (!fresh(og)) jobs.push(sharp(src).rotate().resize({ width: ogW }).jpeg({ quality: 70, progressive: true, mozjpeg: true }).toFile(out(og)));
+    await Promise.all(jobs);
+    const full = `/images/${og}`;
+    return { full: true, width: W, height: H, ogWidth: ogW, ogHeight: ogH, widths: IMAGE_WIDTHS, webp: (w) => `/images/${base}-full-${w}.webp`, r169: full, r43: full, r11: full };
+  }
+
+  async function processImage(file, full = false) {
     const src = r('content/images', file);
     if (!fss.existsSync(src)) { problems.push(`Image not found: content/images/${file}`); return null; }
     const base = slugify(file.replace(/\.[a-z0-9]+$/i, ''));
     const srcMtime = (await fs.stat(src)).mtimeMs;
     const out = (name) => path.join(IMG_OUT, name);
     const fresh = (name) => fss.existsSync(out(name)) && fss.statSync(out(name)).mtimeMs >= srcMtime;
+    if (full) return processFullImage(src, base, fresh, out);
     const jobs = [];
     for (const w of IMAGE_WIDTHS) {
       const name = `${base}-${w}.webp`;
@@ -147,8 +166,9 @@ export async function build({ quiet = false } = {}) {
   const imageCache = new Map();
   for (const a of articles) {
     if (!a.image) continue;
-    if (!imageCache.has(a.image)) imageCache.set(a.image, await processImage(a.image));
-    a.img = imageCache.get(a.image);
+    const key = `${a.image}|${a.imageFull}`;
+    if (!imageCache.has(key)) imageCache.set(key, await processImage(a.image, a.imageFull));
+    a.img = imageCache.get(key);
   }
 
   // ---- Templates ----
@@ -196,7 +216,7 @@ export async function build({ quiet = false } = {}) {
     const preload = a.img ? `<link rel="preload" as="image" type="image/webp" imagesrcset="${a.img.widths.map((w) => `${a.img.webp(w)} ${w}w`).join(', ')}" imagesizes="(max-width: 900px) 100vw, 800px" fetchpriority="high">` : '';
     const out = T.layout({
       title: a.seoTitle || a.title, description: truncate(a.description, 160), path: a.url, content: html,
-      ogImage: a.img ? a.img.r169 : null, ogImageAlt: a.imageAlt, ogType: 'article', active: a.category, ticker, extraHead, preload,
+      ogImage: a.img ? a.img.r169 : null, ogImageSize: a.img && a.img.full ? [a.img.ogWidth, a.img.ogHeight] : null, ogImageAlt: a.imageAlt, ogType: 'article', active: a.category, ticker, extraHead, preload,
       jsonld: [T.articleSchema(a), T.breadcrumbSchema(crumbs)],
     });
     await writePage(a.url, out, false);
@@ -339,7 +359,7 @@ ${items.map((a) => `<item>
 <dc:creator>${xmlEsc(a.authors.map((x) => x.name).join(', '))}</dc:creator>
 <category>${xmlEsc(catMap[a.category].name)}</category>
 <description>${xmlEsc(a.description)}</description>
-${a.img ? `<media:content url="${xmlEsc(T.abs(a.img.r169))}" medium="image" width="1200" height="675"/>` : ''}
+${a.img ? `<media:content url="${xmlEsc(T.abs(a.img.r169))}" medium="image" width="${a.img.full ? a.img.ogWidth : 1200}" height="${a.img.full ? a.img.ogHeight : 675}"/>` : ''}
 </item>`).join('\n')}
 </channel>
 </rss>
