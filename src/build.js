@@ -103,7 +103,7 @@ export async function build({ quiet = false } = {}) {
       authors: arAuthors, tags, html, words, minutes: readMinutes(words),
       image: fm.image, imageFull: fm.imageFit === 'full', imageAlt: fm.imageAlt, imageCaption: fm.imageCaption,
       imageCredit: fm.imageCredit, imageLicense: fm.imageLicense, imageSource: fm.imageSource,
-      location: fm.location, featured: !!fm.featured, breaking: !!fm.breaking, priority: Number(fm.priority || 0),
+      location: fm.location, alsoRead: fm.alsoRead !== false, featured: !!fm.featured, breaking: !!fm.breaking, priority: Number(fm.priority || 0),
       sources,
     });
   }
@@ -195,8 +195,8 @@ export async function build({ quiet = false } = {}) {
   for (const a of articles) {
     const sameCat = articles.filter((x) => x !== a && x.category === a.category);
     const related = [...sameCat, ...articles.filter((x) => x !== a && x.category !== a.category)].slice(0, 4);
-    // "Also read" internal link after the third paragraph of longer stories
-    const also = related[0];
+    // "Also read" internal link after the third paragraph of longer stories (alsoRead: false turns it off)
+    const also = a.alsoRead && related[0];
     if (also) {
       let n = 0;
       a.htmlWithAlso = a.html.replace(/<\/p>/g, (m) => (++n === 3 && (a.html.match(/<\/p>/g) || []).length >= 6

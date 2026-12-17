@@ -11,6 +11,7 @@ date: 2026-12-17T23:30:00+05:30
 featured: true
 image: adm.png
 imageFit: full
+alsoRead: false
 imageAlt: "Prof. Dr. Adeetya Mohta at the World Spirituality Summit 2026, Bharat Mandapam, New Delhi"
 imageCaption: "Prof. Dr. Adeetya Mohta at the World Spirituality Summit 2026, Bharat Mandapam, New Delhi."
 imageCredit: "Adeetya Mohta"
