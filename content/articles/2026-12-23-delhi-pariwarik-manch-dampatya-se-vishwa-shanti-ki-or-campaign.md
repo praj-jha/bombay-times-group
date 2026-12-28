@@ -1,6 +1,6 @@
 ---
-title: "Peace Begins at Home: Inside Delhi Pariwarik Manch's Campaign for Stronger Families"
-seoTitle: "Delhi Pariwarik Manch: Peace Begins at Home"
+title: "Pledge to Take Satish Kumar Swami’s Message of World Peace Across the Globe with Delhi Pariwarik Manch"
+seoTitle: "Satish Kumar Swami’s World Peace Message: Delhi Pariwarik Manch"
 slug: delhi-pariwarik-manch-dampatya-se-vishwa-shanti-ki-or-campaign
 description: "Delhi Pariwarik Manch's 'Dampatya Se Vishwa Shanti Ki Or' campaign says world peace begins with harmony between husband and wife, and safe homes for children."
 category: lifestyle
